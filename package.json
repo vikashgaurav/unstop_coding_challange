@@ -1,0 +1,43 @@
+{
+  "name": "unstop-challenge-evaluator",
+  "version": "1.0.0",
+  "description": "Scalable Challenge Evaluation Module for 1L+ users during live coding challenges",
+  "main": "api/server.js",
+  "scripts": {
+    "start": "node api/server.js",
+    "dev": "nodemon api/server.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "keywords": ["coding", "evaluation", "scalable", "challenge", "real-time"],
+  "author": "Unstop Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.0.0",
+    "compression": "^1.7.4",
+    "ws": "^8.13.0",
+    "uuid": "^9.0.0",
+    "bull": "^4.11.3",
+    "redis": "^4.6.7",
+    "fs-extra": "^11.1.1"
+  },
+  "devDependencies": {
+    "jest": "^29.6.1",
+    "supertest": "^6.3.3",
+    "nodemon": "^3.0.1",
+    "@types/jest": "^29.5.3"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverageFrom": [
+      "api/**/*.js",
+      "!api/server.js",
+      "!**/node_modules/**"
+    ],
+    "coverageDirectory": "coverage",
+    "coverageReporters": ["text", "lcov", "html"]
+  }
+}

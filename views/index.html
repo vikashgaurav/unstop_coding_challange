@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unstop Challenge Evaluator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">🚀 Unstop Challenge Evaluator</h1>
+                <div class="header-controls">
+                    <div class="connection-status" id="connectionStatus">
+                        <span class="status-indicator offline"></span>
+                        <span class="status-text">Connecting...</span>
+                    </div>
+                    <div class="user-info">
+                        <span id="userDisplay">User: demo-user</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Challenge Selection Panel -->
+            <div class="challenge-panel">
+                <div class="panel-header">
+                    <h2>Select Challenge</h2>
+                    <button class="btn btn-secondary" id="refreshChallenges">Refresh</button>
+                </div>
+                <div class="challenge-list" id="challengeList">
+                    <div class="loading">Loading challenges...</div>
+                </div>
+            </div>
+
+            <!-- IDE Panel -->
+            <div class="ide-panel">
+                <!-- Challenge Description -->
+                <div class="challenge-description" id="challengeDescription">
+                    <div class="description-placeholder">
+                        <h3>Welcome to Unstop Challenge Evaluator</h3>
+                        <p>Select a challenge from the left panel to start coding!</p>
+                        <div class="features">
+                            <div class="feature">
+                                <span class="feature-icon">⚡</span>
+                                <span>Real-time evaluation</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">🔧</span>
+                                <span>Multiple languages</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">📊</span>
+                                <span>Instant feedback</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Editor -->
+                <div class="code-editor-section">
+                    <div class="editor-header">
+                        <div class="editor-controls">
+                            <select id="languageSelect" class="language-select">
+                                <option value="javascript">JavaScript</option>
+                                <option value="python">Python</option>
+                                <option value="java">Java</option>
+                                <option value="cpp">C++</option>
+                            </select>
+                            <button class="btn btn-secondary" id="loadStarterCode">Load Starter Code</button>
+                        </div>
+                        <div class="editor-actions">
+                            <button class="btn btn-primary" id="runCode">
+                                <span class="btn-icon">▶️</span>
+                                Run Code
+                            </button>
+                            <button class="btn btn-success" id="submitCode">
+                                <span class="btn-icon">🚀</span>
+                                Submit
+                            </button>
+                        </div>
+                    </div>
+                    <div class="code-editor">
+                        <textarea id="codeEditor" placeholder="Write your code here..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="results-panel">
+                <div class="panel-header">
+                    <h3>Results</h3>
+                    <div class="result-stats" id="resultStats"></div>
+                </div>
+                <div class="results-content" id="resultsContent">
+                    <div class="no-results">
+                        <p>Run your code to see results here</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Real-time Updates Panel -->
+        <div class="updates-panel" id="updatesPanel">
+            <div class="panel-header">
+                <h4>Real-time Updates</h4>
+                <button class="btn btn-small" id="clearUpdates">Clear</button>
+            </div>
+            <div class="updates-list" id="updatesList"></div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <div class="loading-text">Evaluating your code...</div>
+                <div class="loading-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">Preparing...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div class="toast-container" id="toastContainer"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
